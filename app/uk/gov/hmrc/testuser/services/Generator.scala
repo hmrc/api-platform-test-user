@@ -24,10 +24,10 @@ import scala.util.Random
 import com.typesafe.config.Config
 import org.scalacheck.Gen
 
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
 
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.ServiceKey.*
+import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 import uk.gov.hmrc.testuser.util.Randomiser
 

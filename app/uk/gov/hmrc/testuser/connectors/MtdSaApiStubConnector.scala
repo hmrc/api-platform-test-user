@@ -21,29 +21,31 @@ import scala.concurrent.{ExecutionContext, Future}
 
 import play.api.libs.json.Json
 import play.api.{Configuration, Environment}
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.services.ApplicationLogger
+import play.api.libs.ws.JsonBodyWritables
 
 @Singleton
 class MtdSaApiStubConnector @Inject() (
-    httpClient: HttpClientV2,
-    runModeConfiguration: Configuration,
-    environment: Environment,
-    config: ServicesConfig
-  )(implicit ec: ExecutionContext
-  ) extends ApplicationLogger {
+  httpClient: HttpClientV2,
+  runModeConfiguration: Configuration,
+  environment: Environment,
+  config: ServicesConfig
+)(
+  using ExecutionContext
+) extends ApplicationLogger with JsonBodyWritables {
 
   import config.baseUrl
 
   lazy val serviceUrl: String = baseUrl("mtd-sa-api-stub")
 
-  def createIndividual(individual: TestIndividual)(implicit hc: HeaderCarrier): Future[TestIndividual] = {
+  def createIndividual(individual: TestIndividual)(using HeaderCarrier): Future[TestIndividual] = {
     logger.info(s"Calling mtd-sa-api-stub ($serviceUrl) to create individual $individual")
     httpClient.post(url"$serviceUrl/test-users/individuals")
       .withBody(Json.toJson(MtdSaApiStubTestIndividual.from(individual)))
@@ -54,7 +56,7 @@ class MtdSaApiStubConnector @Inject() (
       }
   }
 
-  def createOrganisation(organisation: TestOrganisation)(implicit hc: HeaderCarrier): Future[TestOrganisation] = {
+  def createOrganisation(organisation: TestOrganisation)(using HeaderCarrier): Future[TestOrganisation] = {
     logger.info(s"Calling mtd-sa-api-stub ($serviceUrl) to create organisation $organisation")
     httpClient.post(url"$serviceUrl/test-users/organisations")
       .withBody(Json.toJson(MtdSaApiStubTestOrganisation.from(organisation)))

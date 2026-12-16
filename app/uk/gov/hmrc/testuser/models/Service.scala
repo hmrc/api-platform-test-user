@@ -17,17 +17,16 @@
 package uk.gov.hmrc.testuser.models
 
 import play.api.libs.json.{Format, Json}
-
 import uk.gov.hmrc.testuser.models.UserType
 
 case class Service(key: ServiceKey, name: String, allowedUserTypes: Seq[UserType])
 
 object Service {
-  implicit val formatServices: Format[Service] = Json.format[Service]
+  given Format[Service] = Json.format[Service]
 }
 
 object Services {
-  import UserType._
+  import UserType.*
 
   val all = Seq(
     Service(ServiceKey.NATIONAL_INSURANCE, "National Insurance", Seq(INDIVIDUAL, ORGANISATION)),

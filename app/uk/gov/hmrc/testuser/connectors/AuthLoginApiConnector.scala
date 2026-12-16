@@ -23,31 +23,33 @@ import scala.concurrent.{ExecutionContext, Future}
 import play.api.http.HeaderNames.{AUTHORIZATION, LOCATION}
 import play.api.libs.json.Json
 import play.api.{Configuration, Environment}
-import uk.gov.hmrc.domain._
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.domain.*
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models.ServiceKey._
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models._
+import play.api.libs.ws.JsonBodyWritables
 
 @Singleton
 class AuthLoginApiConnector @Inject() (
-    httpClient: HttpClientV2,
-    val configuration: Configuration,
-    environment: Environment,
-    config: ServicesConfig
-  )(implicit ec: ExecutionContext
-  ) {
+  httpClient: HttpClientV2,
+  val configuration: Configuration,
+  environment: Environment,
+  config: ServicesConfig
+)(
+  using ExecutionContext
+) extends JsonBodyWritables {
   import config.baseUrl
 
   lazy val serviceUrl: String = baseUrl("auth-login-api")
 
-  def createSession(testUser: TestUser)(implicit hc: HeaderCarrier): Future[AuthSession] = {
+  def createSession(testUser: TestUser)(using hc: HeaderCarrier): Future[AuthSession] = {
 
-    httpClient.post(url"$serviceUrl/government-gateway/session/login")(hc.copy(authorization = None))
+    httpClient.post(url"$serviceUrl/government-gateway/session/login")(using hc.copy(authorization = None))
       .withBody(Json.toJson(GovernmentGatewayLogin(testUser)))
       .execute[Either[UpstreamErrorResponse, HttpResponse]]
       .map {
@@ -139,13 +141,13 @@ object GovernmentGatewayLogin {
   import com.typesafe.config.ConfigFactory
   lazy val confidenceLevel: Int = ConfigFactory.load().getInt("confidenceLevel")
 
-  def apply(testUser: TestUser)(implicit hc: HeaderCarrier): GovernmentGatewayLogin = testUser match {
+  def apply(testUser: TestUser)(using HeaderCarrier): GovernmentGatewayLogin = testUser match {
     case individual: TestIndividual     => fromIndividual(individual)
     case organisation: TestOrganisation => fromOrganisation(organisation)
     case agent: TestAgent               => fromAgent(agent)
   }
 
-  private def fromIndividual(individual: TestIndividual)(implicit hc: HeaderCarrier): GovernmentGatewayLogin = {
+  private def fromIndividual(individual: TestIndividual)(using HeaderCarrier): GovernmentGatewayLogin = {
 
     def asEnrolment(serviceName: ServiceKey) = {
       serviceName match {
@@ -182,7 +184,7 @@ object GovernmentGatewayLogin {
     )
   }
 
-  private def fromOrganisation(organisation: TestOrganisation)(implicit hc: HeaderCarrier): GovernmentGatewayLogin = {
+  private def fromOrganisation(organisation: TestOrganisation)(using HeaderCarrier): GovernmentGatewayLogin = {
 
     val trustsEnrolments =
       if (organisation.services.contains(TRUSTS)) {
@@ -254,7 +256,7 @@ object GovernmentGatewayLogin {
     )
   }
 
-  private def fromAgent(agent: TestAgent)(implicit hc: HeaderCarrier): GovernmentGatewayLogin = {
+  private def fromAgent(agent: TestAgent)(using HeaderCarrier): GovernmentGatewayLogin = {
     def asEnrolment(serviceName: ServiceKey) = {
       serviceName match {
         case AGENT_SERVICES => agent.arn map { arn => Enrolment("HMRC-AS-AGENT", Seq(Identifier("AgentReferenceNumber", arn))) }

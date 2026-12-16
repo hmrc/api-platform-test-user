@@ -18,8 +18,8 @@ package uk.gov.hmrc.testuser.models
 
 import java.time.LocalDate
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 object PropsRenamer {
 
@@ -76,7 +76,7 @@ object FetchTestIndividualResponse {
       (JsPath \ "individualDetails").format[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").formatNullable[LocalDate] and
       (JsPath).format[Map[String, String]]
-  )(FetchTestIndividualResponse.apply, unlift(FetchTestIndividualResponse.unapply _))
+  )(FetchTestIndividualResponse.apply, Tuple.fromProductTyped(_: FetchTestIndividualResponse))
 }
 
 case class FetchTestOrganisationResponse(
@@ -109,7 +109,7 @@ object FetchTestOrganisationResponse {
       (JsPath \ "individualDetails").formatNullable[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").formatNullable[LocalDate] and
       (JsPath).format[Map[String, String]]
-  )(FetchTestOrganisationResponse.apply, unlift(FetchTestOrganisationResponse.unapply _))
+  )(FetchTestOrganisationResponse.apply, Tuple.fromProductTyped(_: FetchTestOrganisationResponse))
 }
 
 case class TestIndividualCreatedResponse(
@@ -142,7 +142,7 @@ object TestIndividualCreatedResponse {
       (JsPath \ "individualDetails").write[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").writeNullable[LocalDate] and
       (JsPath).write[Map[String, String]]
-  )(unlift(TestIndividualCreatedResponse.unapply _))
+  )(Tuple.fromProductTyped(_: TestIndividualCreatedResponse))
 
 }
 
@@ -179,7 +179,7 @@ object TestOrganisationCreatedResponse {
       (JsPath \ "individualDetails").writeNullable[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").writeNullable[LocalDate] and
       (JsPath).write[Map[String, String]]
-  )(unlift(TestOrganisationCreatedResponse.unapply _))
+  )(Tuple.fromProductTyped(_: TestOrganisationCreatedResponse))
 }
 
 case class TestAgentCreatedResponse(
@@ -191,7 +191,7 @@ case class TestAgentCreatedResponse(
   ) extends TestUserResponse
 
 object TestAgentCreatedResponse {
-  import play.api.libs.functional.syntax._
+  import play.api.libs.functional.syntax.*
 
   def from(agent: TestAgent) = TestAgentCreatedResponse(
     agent.userId,
@@ -207,5 +207,5 @@ object TestAgentCreatedResponse {
       (JsPath \ "userFullName").write[String] and
       (JsPath \ "emailAddress").write[String] and
       (JsPath).write[Map[String, String]]
-  )(unlift(TestAgentCreatedResponse.unapply _))
+  )(Tuple.fromProductTyped(_: TestAgentCreatedResponse))
 }

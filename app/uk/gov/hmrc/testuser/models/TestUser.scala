@@ -18,8 +18,8 @@ package uk.gov.hmrc.testuser.models
 
 import java.time.{Instant, LocalDate}
 
-import play.api.libs.json._
-import uk.gov.hmrc.domain._
+import play.api.libs.json.*
+import uk.gov.hmrc.domain.*
 
 case class Address(line1: String, line2: String, postcode: String)
 
@@ -203,7 +203,7 @@ object TestOrganisation {
       (JsPath \ "services").readWithDefault[Seq[ServiceKey]](Seq.empty) and
       (JsPath \ "vatRegistrationDate").readNullable[LocalDate] and
       (JsPath).read[Map[String, JsValue]].map(TestUserPropKey.convertMap(_))
-  )(TestOrganisation.apply _)
+  )(TestOrganisation.apply)
 
   val writes: OWrites[TestOrganisation] = (
     (JsPath \ "userId").write[String] and
@@ -215,7 +215,7 @@ object TestOrganisation {
       (JsPath \ "services").write[Seq[ServiceKey]] and
       (JsPath \ "vatRegistrationDate").writeNullable[LocalDate] and
       (JsPath).write[Map[TestUserPropKey, String]]
-  )(unlift(TestOrganisation.unapply _))
+  )(Tuple.fromProductTyped(_: TestOrganisation))
 
   implicit val format: OFormat[TestOrganisation] = OFormat(reads, writes)
 }
@@ -254,7 +254,7 @@ object TestIndividual {
       (JsPath \ "services").readWithDefault[Seq[ServiceKey]](Seq.empty) and
       (JsPath \ "vatRegistrationDate").readNullable[LocalDate] and
       (JsPath).read[Map[String, JsValue]].map(TestUserPropKey.convertMap(_))
-  )(TestIndividual.apply _)
+  )(TestIndividual.apply)
 
   val writes: OWrites[TestIndividual] = (
     (JsPath \ "userId").write[String] and
@@ -265,7 +265,7 @@ object TestIndividual {
       (JsPath \ "services").write[Seq[ServiceKey]] and
       (JsPath \ "vatRegistrationDate").writeNullable[LocalDate] and
       (JsPath).write[Map[TestUserPropKey, String]]
-  )(unlift(TestIndividual.unapply _))
+  )(Tuple.fromProductTyped(_: TestIndividual))
 
   implicit val format: OFormat[TestIndividual] = OFormat(reads, writes)
 }
@@ -294,7 +294,7 @@ object TestAgent {
       (JsPath \ "emailAddress").read[String] and
       (JsPath \ "services").readWithDefault[Seq[ServiceKey]](Seq.empty) and
       (JsPath).read[Map[String, JsValue]].map(TestUserPropKey.convertMap(_))
-  )(TestAgent.apply _)
+  )(TestAgent.apply)
 
   val writes: OWrites[TestAgent] = (
     (JsPath \ "userId").write[String] and
@@ -303,7 +303,7 @@ object TestAgent {
       (JsPath \ "emailAddress").write[String] and
       (JsPath \ "services").write[Seq[ServiceKey]] and
       (JsPath).write[Map[TestUserPropKey, String]]
-  )(unlift(TestAgent.unapply _))
+  )(Tuple.fromProductTyped(_: TestAgent))
 
   implicit val format: OFormat[TestAgent] = OFormat(reads, writes)
 

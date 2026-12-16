@@ -23,9 +23,9 @@ import uk.gov.hmrc.domain.{CtUtr, EmpRef, Nino, SaUtr, Vrn}
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.testuser.connectors.MtdSaApiStubConnector
-import uk.gov.hmrc.testuser.models.ServiceKey._
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models.UserType.{INDIVIDUAL, ORGANISATION}
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 
 trait CreateTestUserError
@@ -35,12 +35,13 @@ object zReferenceAlreadyUsed extends CreateTestUserError
 
 @Singleton
 class TestUserService @Inject() (
-    val passwordService: PasswordService,
-    val mtdSaApiStubConnector: MtdSaApiStubConnector,
-    val testUserRepository: TestUserRepository,
-    val generator: Generator
-  )(implicit ec: ExecutionContext
-  ) {
+  val passwordService: PasswordService,
+  val mtdSaApiStubConnector: MtdSaApiStubConnector,
+  val testUserRepository: TestUserRepository,
+  val generator: Generator
+)(
+  using ExecutionContext
+) {
 
   private val InternalServerErrorPillar2Id = "XEPLR5000000000"
 

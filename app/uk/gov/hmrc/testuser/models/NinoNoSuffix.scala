@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.testuser.models
 
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
 
 case class NinoNoSuffix(value: String) {
   require(NinoNoSuffix.isValid(value), s"$value is not a valid nino.")

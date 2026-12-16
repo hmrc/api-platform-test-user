@@ -25,13 +25,13 @@ import uk.gov.hmrc.domain.{CtUtr, EmpRef, Nino, SaUtr, Vrn}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import uk.gov.hmrc.testuser.models.ErrorResponse.{individualNotFoundError, organisationNotFoundError}
-import uk.gov.hmrc.testuser.models.JsonFormatters._
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
 import uk.gov.hmrc.testuser.models.UserType.{INDIVIDUAL, ORGANISATION}
-import uk.gov.hmrc.testuser.models.{ErrorResponse, _}
+import uk.gov.hmrc.testuser.models.{ErrorResponse, *}
 import uk.gov.hmrc.testuser.services._
 
 @Singleton
-class TestUserController @Inject() (val testUserService: TestUserService, cc: ControllerComponents)(implicit ec: ExecutionContext)
+class TestUserController @Inject() (val testUserService: TestUserService, cc: ControllerComponents)(using ExecutionContext)
     extends BackendController(cc) with ApplicationLogger {
 
   def createIndividual() = Action.async(parse.json) { implicit request =>
@@ -170,7 +170,7 @@ class TestUserController @Inject() (val testUserService: TestUserService, cc: Co
       InternalServerError(toJson(ErrorResponse.internalServerError))
   }
 
-  def getServices = Action { _ =>
+  def getServices = Action {
     Ok(toJson(Services.all))
   }
 }

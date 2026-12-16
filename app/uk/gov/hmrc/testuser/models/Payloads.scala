@@ -17,13 +17,10 @@
 package uk.gov.hmrc.testuser.models
 
 import java.time.LocalDate
-
 import uk.gov.hmrc.domain.Nino
 
 case class AuthenticationRequest(username: String, password: String)
-
 case class AuthenticationResponse(gatewayToken: String, affinityGroup: String)
-
 case class AuthSession(authBearerToken: String, authorityUri: String, gatewayToken: String)
 
 case class CreateUserWithOptionalRequestParams(

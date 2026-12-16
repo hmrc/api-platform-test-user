@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.testuser.models
 
-import uk.gov.hmrc.apiplatform.modules.common.domain.services.SealedTraitJsonFormatting
+import uk.gov.hmrc.apiplatform.modules.common.domain.services.SimpleEnumJsonFormatting
 
 sealed trait UserType
 
@@ -35,5 +35,5 @@ object UserType {
 
   import play.api.libs.json.Format
 
-  implicit val format: Format[UserType] = SealedTraitJsonFormatting.createFormatFor[UserType]("User Type", apply(_))
+  implicit val format: Format[UserType] = SimpleEnumJsonFormatting.createStringFormatFor[UserType]("User Type", apply(_))
 }

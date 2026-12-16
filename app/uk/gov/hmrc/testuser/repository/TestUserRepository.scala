@@ -23,17 +23,17 @@ import scala.concurrent.{ExecutionContext, Future}
 
 import org.bson.conversions.Bson
 import org.mongodb.scala.bson
-import org.mongodb.scala.model.Filters._
+import org.mongodb.scala.model.Filters.*
 import org.mongodb.scala.model.Indexes.ascending
 import org.mongodb.scala.model.{Aggregates, Field, IndexModel, IndexOptions}
 
 import play.api.libs.json.Json
 import uk.gov.hmrc.apiplatform.modules.common.services.ClockNow
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.{Codecs, PlayMongoRepository}
 
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
 
 object TestUserRepository {
   case class Config(unit: String, amount: Int)

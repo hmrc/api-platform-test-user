@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.testuser.models
 
-import uk.gov.hmrc.apiplatform.modules.common.domain.services.SealedTraitJsonFormatting
+import uk.gov.hmrc.apiplatform.modules.common.domain.services.SimpleEnumJsonFormatting
 
 sealed trait ErrorCode
 
@@ -37,7 +37,7 @@ object ErrorCode {
 
   import play.api.libs.json.Format
 
-  implicit val format: Format[ErrorCode] = SealedTraitJsonFormatting.createFormatFor[ErrorCode]("Error Code", apply(_))
+  implicit val format: Format[ErrorCode] = SimpleEnumJsonFormatting.createStringFormatFor[ErrorCode]("Error Code", apply(_))
 }
 
 case class ErrorResponse(code: ErrorCode, message: String)

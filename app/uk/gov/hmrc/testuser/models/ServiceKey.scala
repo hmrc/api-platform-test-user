@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.testuser.models
 
-import uk.gov.hmrc.apiplatform.modules.common.domain.services.SealedTraitJsonFormatting
+import uk.gov.hmrc.apiplatform.modules.common.domain.services.SimpleEnumJsonFormatting
 
 sealed trait ServiceKey {
   override def toString(): String = ServiceKey.asText(this)
@@ -116,5 +116,5 @@ object ServiceKey {
 
   import play.api.libs.json.Format
 
-  implicit val format: Format[ServiceKey] = SealedTraitJsonFormatting.createFormatFor[ServiceKey]("Service Key", apply(_))
+  implicit val format: Format[ServiceKey] = SimpleEnumJsonFormatting.createStringFormatFor[ServiceKey]("Service Key", apply(_))
 }

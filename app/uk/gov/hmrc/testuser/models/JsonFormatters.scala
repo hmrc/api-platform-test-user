@@ -20,11 +20,11 @@ import java.time.LocalDate
 
 import org.bson.types.ObjectId
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.mongo.play.json.formats.MongoFormats
 import uk.gov.hmrc.play.json.Union
 
-import uk.gov.hmrc.testuser.connectors._
+import uk.gov.hmrc.testuser.connectors.*
 
 object WrapAssortedReadsAndWrites extends EnvReads with EnvWrites
 
