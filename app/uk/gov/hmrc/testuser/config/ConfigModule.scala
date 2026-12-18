@@ -17,8 +17,11 @@
 package uk.gov.hmrc.testuser.config
 
 import javax.inject.*
+
 import com.google.inject.AbstractModule
+
 import play.api.Configuration
+
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 
 class ConfigModule extends AbstractModule {

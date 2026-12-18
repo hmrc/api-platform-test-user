@@ -21,7 +21,7 @@ import scala.concurrent.Future
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.{Configuration, Environment}
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
@@ -30,7 +30,7 @@ import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
 import uk.gov.hmrc.testuser.helpers.GeneratorProvider
 import uk.gov.hmrc.testuser.helpers.stubs.MtdSaApiStubStub
-import uk.gov.hmrc.testuser.models.ServiceKey._
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 
 class MtdSaApiStubConnectorSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite with BeforeAndAfterEach with BeforeAndAfterAll {
@@ -46,8 +46,6 @@ class MtdSaApiStubConnectorSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite w
 
     val underTest = new MtdSaApiStubConnector(
       fakeApplication().injector.instanceOf[HttpClientV2],
-      fakeApplication().injector.instanceOf[Configuration],
-      fakeApplication().injector.instanceOf[Environment],
       fakeApplication().injector.instanceOf[ServicesConfig]
     ) {
       override lazy val serviceUrl: String = MtdSaApiStubStub.url

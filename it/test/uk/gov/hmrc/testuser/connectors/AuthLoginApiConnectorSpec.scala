@@ -24,7 +24,7 @@ import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
 import play.api.libs.json.Json
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.{Configuration, Environment}
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, SessionId, UpstreamErrorResponse}
@@ -32,9 +32,9 @@ import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
 import uk.gov.hmrc.testuser.helpers.stubs.AuthLoginApiStub
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 
 class AuthLoginApiConnectorSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite with BeforeAndAfterAll with BeforeAndAfterEach {
 
@@ -160,7 +160,6 @@ class AuthLoginApiConnectorSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite w
     val underTest = new AuthLoginApiConnector(
       app.injector.instanceOf[HttpClientV2],
       app.injector.instanceOf[Configuration],
-      app.injector.instanceOf[Environment],
       app.injector.instanceOf[ServicesConfig]
     ) {
       override lazy val serviceUrl: String = AuthLoginApiStub.url

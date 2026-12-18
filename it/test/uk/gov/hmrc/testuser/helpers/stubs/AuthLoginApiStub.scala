@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.testuser.helpers.stubs
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 
 import play.api.http.HeaderNames.{AUTHORIZATION, LOCATION}
 import play.api.http.Status.{CREATED, INTERNAL_SERVER_ERROR}

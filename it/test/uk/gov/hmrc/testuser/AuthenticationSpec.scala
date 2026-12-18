@@ -26,8 +26,8 @@ import play.api.libs.json.Json.{obj, stringify}
 import uk.gov.hmrc.testuser.helpers.BaseFeatureSpec
 import uk.gov.hmrc.testuser.helpers.stubs.AuthLoginApiStub
 import uk.gov.hmrc.testuser.models.ErrorResponse.invalidCredentialsError
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models.{ErrorResponse, _}
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.{ErrorResponse, *}
 
 class AuthenticationSpec extends BaseFeatureSpec {
 

@@ -21,8 +21,8 @@ import java.time.LocalDate
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 
 class GovernmentGatewayLoginSpec extends AsyncHmrcSpec {
   implicit val hc: HeaderCarrier = HeaderCarrier()

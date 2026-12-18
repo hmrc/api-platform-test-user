@@ -26,8 +26,8 @@ import org.scalacheck.Gen
 
 import uk.gov.hmrc.domain.*
 
-import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 import uk.gov.hmrc.testuser.util.Randomiser
 
@@ -495,7 +495,7 @@ class PensionSchemeAdministratorIdentifierGenerator(random: Random = new Random)
   def next: String = {
     // PensionSchemeAdministratorIdentifier must conform to this regex: ^[Aa]{1}[0-9]{7} e.g. A1234567
     val initialCharacter = if (random.nextBoolean()) "A" else "a"
-    val remainingDigits  = (for (i <- 1 to 7) yield random.nextInt(9)).mkString("")
+    val remainingDigits  = (for (_ <- 1 to 7) yield random.nextInt(9)).mkString("")
     s"$initialCharacter$remainingDigits"
   }
 }

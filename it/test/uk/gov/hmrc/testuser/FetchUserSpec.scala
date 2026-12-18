@@ -21,13 +21,13 @@ import java.time.format.DateTimeFormatter
 
 import sttp.client3.{UriContext, basicRequest}
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 import uk.gov.hmrc.testuser.helpers.BaseFeatureSpec
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
 
 class FetchUserSpec extends BaseFeatureSpec {
-  import TestCreatedResponseReads._
+  import TestCreatedResponseReads.*
 
   Feature("Fetch a test user") {
 

@@ -25,12 +25,13 @@ import org.mongodb.scala.bson.collection.mutable.Document
 import org.mongodb.scala.model.Filters
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}
 
-import uk.gov.hmrc.domain._
+import uk.gov.hmrc.domain.*
+import uk.gov.hmrc.mongo.logging.ObservableFutureImplicits.ObservableFuture
 import uk.gov.hmrc.mongo.test.MongoSupport
 
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
 import uk.gov.hmrc.testuser.helpers.GeneratorProvider
-import uk.gov.hmrc.testuser.models.ServiceKey._
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models.{Crn, NinoNoSuffix, Pillar2Id, TestUserPropKey, ZReference}
 
 class TestUserRepositorySpec extends AsyncHmrcSpec with BeforeAndAfterEach with BeforeAndAfterAll with MongoSupport with IndexVerification {
@@ -140,9 +141,9 @@ class TestUserRepositorySpec extends AsyncHmrcSpec with BeforeAndAfterEach with 
 
     "ensure create a test organisation adds lastAccess field" in new GeneratedTestOrganisation {
 
-      val beforeCnt = await(repository.collection.countDocuments(Filters.exists("lastAccess")).toFuture())
+      val beforeCnt: Long = await(repository.collection.countDocuments(Filters.exists("lastAccess")).toFuture()).head
       await(repository.createUser(testOrganisation))
-      val afterCnt  = await(repository.collection.countDocuments(Filters.exists("lastAccess")).toFuture())
+      val afterCnt: Long  = await(repository.collection.countDocuments(Filters.exists("lastAccess")).toFuture()).head
 
       beforeCnt shouldBe afterCnt - 1
     }

@@ -16,10 +16,13 @@
 
 package uk.gov.hmrc.testuser.repository
 
+import scala.concurrent.ExecutionContext.Implicits.global
+
 import org.mongodb.scala.Document
 import org.mongodb.scala.bson.BsonDocument
 import org.scalatest.concurrent.Eventually
 
+import uk.gov.hmrc.mongo.logging.ObservableFutureImplicits.ObservableFuture
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec

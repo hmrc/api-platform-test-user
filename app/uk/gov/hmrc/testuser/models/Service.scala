@@ -17,6 +17,7 @@
 package uk.gov.hmrc.testuser.models
 
 import play.api.libs.json.{Format, Json}
+
 import uk.gov.hmrc.testuser.models.UserType
 
 case class Service(key: ServiceKey, name: String, allowedUserTypes: Seq[UserType])

@@ -24,15 +24,15 @@ import play.api.http.HeaderNames
 import play.api.http.Status.{CREATED, INTERNAL_SERVER_ERROR, UNAUTHORIZED}
 import play.api.libs.json.Json.toJson
 import play.api.libs.json.{JsValue, Json}
-import play.api.test.Helpers._
-import play.api.test._
+import play.api.test.*
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.testuser.common.LogSuppressing
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models.{ErrorResponse, _}
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
+import uk.gov.hmrc.testuser.models.{ErrorResponse, *}
 import uk.gov.hmrc.testuser.services.AuthenticationService
 
 class AuthenticationControllerSpec extends AsyncHmrcSpec with LogSuppressing {
@@ -139,7 +139,7 @@ class AuthenticationControllerSpec extends AsyncHmrcSpec with LogSuppressing {
 
     "return 201 (Created), with the auth session and affinity group, when both username and password are correct" in new Setup {
 
-      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(*))
+      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(using *))
         .thenReturn(successful((testIndividual, authSession)))
 
       val result = underTest.authenticate()(authenticationRequest(user, password))
@@ -152,7 +152,7 @@ class AuthenticationControllerSpec extends AsyncHmrcSpec with LogSuppressing {
 
     "return 401 (Unauthorized) when the credentials are not valid" in new Setup {
 
-      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(*))
+      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(using *))
         .thenReturn(failed(InvalidCredentials("")))
 
       val result = underTest.authenticate()(authenticationRequest(user, password))
@@ -162,7 +162,7 @@ class AuthenticationControllerSpec extends AsyncHmrcSpec with LogSuppressing {
     }
 
     "fail with 500 (Internal Server Error) when an error has occurred " in new Setup {
-      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(*))
+      when(underTest.authenticationService.authenticate(refEq(AuthenticationRequest(user, password)))(using *))
         .thenReturn(failed(new RuntimeException("expected test error")))
 
       val result = underTest.authenticate()(authenticationRequest(user, password))

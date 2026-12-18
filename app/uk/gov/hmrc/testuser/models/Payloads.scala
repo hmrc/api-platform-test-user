@@ -17,6 +17,7 @@
 package uk.gov.hmrc.testuser.models
 
 import java.time.LocalDate
+
 import uk.gov.hmrc.domain.Nino
 
 case class AuthenticationRequest(username: String, password: String)

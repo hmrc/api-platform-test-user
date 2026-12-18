@@ -17,7 +17,8 @@
 package uk.gov.hmrc.testuser.helpers
 
 import java.util.concurrent.TimeUnit
-import scala.concurrent.Await._
+import scala.concurrent.Await.*
+import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.duration.Duration
 
 import com.github.tomakehurst.wiremock.WireMockServer
@@ -31,6 +32,7 @@ import sttp.client3.{Request, Response, SimpleHttpClient}
 
 import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
+import uk.gov.hmrc.mongo.logging.ObservableFutureImplicits.ObservableFuture
 
 import uk.gov.hmrc.testuser.helpers.stubs.AuthLoginApiStub
 import uk.gov.hmrc.testuser.repository.TestUserRepository

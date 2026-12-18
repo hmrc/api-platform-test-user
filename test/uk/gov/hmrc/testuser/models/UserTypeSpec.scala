@@ -18,7 +18,7 @@ package uk.gov.hmrc.testuser.models
 
 import org.scalatest.prop.TableDrivenPropertyChecks
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.apiplatform.modules.common.utils.BaseJsonFormattersSpec
 
 class UserTypeSpec extends BaseJsonFormattersSpec with TableDrivenPropertyChecks {

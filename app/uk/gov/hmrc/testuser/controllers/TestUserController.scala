@@ -28,7 +28,7 @@ import uk.gov.hmrc.testuser.models.ErrorResponse.{individualNotFoundError, organ
 import uk.gov.hmrc.testuser.models.JsonFormatters.*
 import uk.gov.hmrc.testuser.models.UserType.{INDIVIDUAL, ORGANISATION}
 import uk.gov.hmrc.testuser.models.{ErrorResponse, *}
-import uk.gov.hmrc.testuser.services._
+import uk.gov.hmrc.testuser.services.*
 
 @Singleton
 class TestUserController @Inject() (val testUserService: TestUserService, cc: ControllerComponents)(using ExecutionContext)

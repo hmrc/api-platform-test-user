@@ -34,7 +34,7 @@ object AuthenticationController {
   case class ApiSessionResponse(bearerToken: String)
 
   given OWrites[ApiSessionResponse] = Json.writes[ApiSessionResponse]
-  given Reads[ApiSessionRequest]     = Json.reads[ApiSessionRequest]
+  given Reads[ApiSessionRequest]    = Json.reads[ApiSessionRequest]
 }
 
 @Singleton
@@ -61,7 +61,7 @@ class AuthenticationController @Inject() (val authenticationService: Authenticat
   def authenticateByCredId() = {
     Action.async(parse.json) { implicit request =>
       withJsonBody[ApiSessionRequest] { sessionRequest =>
-        authenticationService.authenticateByCredId(sessionRequest.credId) map { case (testUser, authSession) =>
+        authenticationService.authenticateByCredId(sessionRequest.credId) map { case (_, authSession) =>
           Created(toJson(ApiSessionResponse(authSession.authBearerToken)))
         }
       } recover {

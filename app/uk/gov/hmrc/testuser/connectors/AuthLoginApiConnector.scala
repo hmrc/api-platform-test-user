@@ -20,29 +20,27 @@ import java.time.LocalDate
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
+import play.api.Configuration
 import play.api.http.HeaderNames.{AUTHORIZATION, LOCATION}
 import play.api.libs.json.Json
-import play.api.{Configuration, Environment}
+import play.api.libs.ws.JsonBodyWritables
 import uk.gov.hmrc.domain.*
 import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
+import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.models.JsonFormatters.*
 import uk.gov.hmrc.testuser.models.ServiceKey.*
-import uk.gov.hmrc.testuser.models._
-import play.api.libs.ws.JsonBodyWritables
 
 @Singleton
 class AuthLoginApiConnector @Inject() (
-  httpClient: HttpClientV2,
-  val configuration: Configuration,
-  environment: Environment,
-  config: ServicesConfig
-)(
-  using ExecutionContext
-) extends JsonBodyWritables {
+    httpClient: HttpClientV2,
+    val configuration: Configuration,
+    config: ServicesConfig
+  )(using ExecutionContext
+  ) extends JsonBodyWritables {
   import config.baseUrl
 
   lazy val serviceUrl: String = baseUrl("auth-login-api")

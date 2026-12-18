@@ -374,13 +374,17 @@ object PensionSchemeAdministratorIdentifier extends (String => PensionSchemeAdmi
     new SimpleObjectReads[PensionSchemeAdministratorIdentifier]("pensionSchemeAdministratorIdentifier", PensionSchemeAdministratorIdentifier.apply)
 }
 
-case class EoriNumber(override val value: String) extends TaxIdentifier with SimpleName {
-  require(EoriNumber.isValid(value), s"$value is not a valid EORI.")
-
-  override val name = EoriNumber.name
+final class EoriNumber(val value: String) extends AnyVal {
+  def name = "eoriNumber"
 }
 
-object EoriNumber extends SimpleName {
+// case class EoriNumber(override val value: String) extends TaxIdentifier with SimpleName {
+//   require(EoriNumber.isValid(value), s"$value is not a valid EORI.")
+
+//   override val name = EoriNumber.name
+// }
+
+object EoriNumber {
   val validGBorXIEoriFormat = "^(GB|XI)[0-9]{12,15}$"
   val validEUEoriFormat     = "^[A-Z]{2}[0-9]{1,15}$"
 
@@ -391,32 +395,50 @@ object EoriNumber extends SimpleName {
     else eoriNumber.matches(validEUEoriFormat)
   }
 
-  override val name = "eoriNumber"
+  def apply(value: String) = isValid(value) match {
+    case true  => new EoriNumber(value)
+    case false => throw new IllegalArgumentException(s"$value is not a valid EORI.")
+  }
 }
 
-case class ExciseNumber(override val value: String) extends TaxIdentifier with SimpleName {
-  require(ExciseNumber.isValid(value), s"$value is not a valid Excise Number.")
-
-  override val name = ExciseNumber.name
+final class ExciseNumber(val value: String) extends AnyVal {
+  def name = "exciseNumber"
 }
 
-object ExciseNumber extends SimpleName {
+// case class ExciseNumber(override val value: String) extends TaxIdentifier with SimpleName {
+//   require(ExciseNumber.isValid(value), s"$value is not a valid Excise Number.")
+
+//   override val name = ExciseNumber.name
+// }
+
+object ExciseNumber {
   val validExciseNumberFormat = "^[A-Z]{2}[a-zA-Z0-9]{11}$"
 
   def isValid(exciseNumber: String) = exciseNumber.matches(validExciseNumberFormat)
 
-  override val name = "exciseNumber"
+  def apply(value: String) = isValid(value) match {
+    case true  => new ExciseNumber(value)
+    case false => throw new IllegalArgumentException(s"$value is not a valid Excise Number.")
+  }
 }
 
-case class TaxpayerType(override val value: String) extends SimpleName with TaxIdentifier {
-  require(TaxpayerType.isValid(value), s"$value is not a valid Taxpayer Type.")
-
-  override val name = "taxpayerType"
+final class TaxpayerType(val value: String) extends AnyVal {
+  def name: String = "taxpayerType"
 }
 
-object TaxpayerType extends SimpleName {
+// case class TaxpayerType(override val value: String) extends SimpleName with TaxIdentifier {
+//   require(TaxpayerType.isValid(value), s"$value is not a valid Taxpayer Type.")
+
+//   override val name = "taxpayerType"
+// }
+
+object TaxpayerType {
   def isValid(taxpayerType: String) = taxpayerType.trim.toLowerCase == "individual" || taxpayerType.trim.toLowerCase == "partnership"
-  override val name                 = "taxpayerType"
+
+  def apply(value: String) = isValid(value) match {
+    case true  => new TaxpayerType(value)
+    case false => throw new IllegalArgumentException(s"$value is not a valid Taxpayer Type.")
+  }
 }
 
 case class Crn(override val value: String) extends TaxIdentifier with SimpleName {
@@ -433,30 +455,43 @@ object Crn extends SimpleName with (String => Crn) {
 
 }
 
-case class Pillar2Id(override val value: String) extends TaxIdentifier with SimpleName {
-  require(Pillar2Id.isValid(value), s"$value is not a valid Pillar 2 ID.")
-  override val name: String = Pillar2Id.name
+final class Pillar2Id(val value: String) extends AnyVal {
+  def name: String = "pillar2Id"
 }
 
-object Pillar2Id extends SimpleName with (String => Pillar2Id) {
+// case class Pillar2Id(override val value: String) extends TaxIdentifier with SimpleName {
+//   require(Pillar2Id.isValid(value), s"$value is not a valid Pillar 2 ID.")
+//   override val name: String = Pillar2Id.name
+// }
+
+object Pillar2Id {
   private val validPillar2IdFormat = "^X[A-Z]{1}PLR[0-9]{10}$"
 
   def isValid(value: String) = value.matches(validPillar2IdFormat)
 
-  override val name: String = "pillar2Id"
-
+  def apply(value: String) = isValid(value) match {
+    case true  => new Pillar2Id(value)
+    case false => throw new IllegalArgumentException(s"$value is not a valid Pillar 2 ID.")
+  }
 }
 
-case class ZReference(override val value: String) extends TaxIdentifier with SimpleName {
-  require(ZReference.isValid(value), s"$value is not a valid Z Reference.")
-  override val name: String = ZReference.name
+final class ZReference(val value: String) extends AnyVal {
+  def name: String = "zReference"
 }
 
-object ZReference extends SimpleName with (String => ZReference) {
+// case class ZReference(override val value: String) extends TaxIdentifier with SimpleName {
+//   require(ZReference.isValid(value), s"$value is not a valid Z Reference.")
+//   override val name: String = ZReference.name
+// }
+
+object ZReference {
   private val validZReferenceFormat = "^Z[0-9]{4}$"
 
   def isValid(value: String) = value.matches(validZReferenceFormat)
 
-  override val name: String = "zReference"
+  def apply(value: String) = isValid(value) match {
+    case true  => new ZReference(value)
+    case false => throw new IllegalArgumentException(s"$value is not a valid Z Reference.")
+  }
 
 }

@@ -27,8 +27,8 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import uk.gov.hmrc.domain.Nino
 
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 
 trait GeneratorProvider {
@@ -99,14 +99,91 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
   trait Setup extends GeneratorProvider {
     val repository = mock[TestUserRepository]
     val underTest  = generator
-  }
-
-  trait Checker {
 
     def check[T](attribute: T, isDefined: Boolean)(implicit definition: Definition[T], emptiness: Emptiness[T]) = {
       if (isDefined) attribute shouldBe defined
       else attribute shouldBe empty
     }
+  }
+
+  trait IndividualSetup extends Setup {
+
+    extension (individual: TestIndividual)
+
+      def shouldHave(
+          ninoDefined: Boolean = false,
+          vrnDefined: Boolean = false,
+          saUtrDefined: Boolean = false,
+          mtdItIdDefined: Boolean = false,
+          eoriDefined: Boolean = false,
+          capitalGainsTaxOnUKPropertyReferenceDefined: Boolean = false,
+          plasticPackagingTaxRegistrationNumberDefined: Boolean = false,
+          plasticPackagingTaxRegistrationDateDefined: Boolean = false
+        ) = {
+        check(individual.nino, ninoDefined)
+        check(individual.saUtr, saUtrDefined)
+        check(individual.mtdItId, mtdItIdDefined)
+        check(individual.eoriNumber, eoriDefined)
+        check(individual.vrn, vrnDefined)
+        check(individual.capitalGainsTaxOnUKPropertyReference, capitalGainsTaxOnUKPropertyReferenceDefined)
+        check(individual.plasticPackagingTaxRegistrationNumber, plasticPackagingTaxRegistrationNumberDefined)
+        check(individual.plasticPackagingTaxRegistrationDate, plasticPackagingTaxRegistrationDateDefined)
+      }
+  }
+
+  trait OrganisationSetup extends Setup {
+
+    extension (org: TestOrganisation)
+
+      def shouldHave(
+          vrnDefined: Boolean = false,
+          ninoDefined: Boolean = false,
+          mtdItIdDefined: Boolean = false,
+          empRefDefined: Boolean = false,
+          ctUtrDefined: Boolean = false,
+          saUtrDefined: Boolean = false,
+          lisaManRefNumDefined: Boolean = false,
+          secureElectronicTransferReferenceNumberDefined: Boolean = false,
+          pensionSchemeAdministratorIdentifierDefined: Boolean = false,
+          eoriDefined: Boolean = false,
+          exciseNumberDefined: Boolean = false,
+          crnDefined: Boolean = false,
+          taxpayerTypeDefined: Boolean = false,
+          pillar2IdDefined: Boolean = false,
+          pillar2RegistrationDateDefined: Boolean = false,
+          zReferenceDefined: Boolean = false,
+          capitalGainsTaxOnUKPropertyReferenceDefined: Boolean = false,
+          plasticPackagingTaxRegistrationNumberDefined: Boolean = false,
+          plasticPackagingTaxRegistrationDateDefined: Boolean = false,
+          countryByCountryReportingIdDefined: Boolean = false,
+          countryByCountryReportingUniqueTaxpayerReferenceDefined: Boolean = false,
+          trustsUniqueTaxpayerReferenceDefined: Boolean = false,
+          trustsUniqueReferenceNumberDefined: Boolean = false
+        ) = {
+        check(org.vrn, vrnDefined)
+        check(org.nino, ninoDefined)
+        check(org.mtdItId, mtdItIdDefined)
+        check(org.empRef, empRefDefined)
+        check(org.ctUtr, ctUtrDefined)
+        check(org.saUtr, saUtrDefined)
+        check(org.lisaManRefNum, lisaManRefNumDefined)
+        check(org.secureElectronicTransferReferenceNumber, secureElectronicTransferReferenceNumberDefined)
+        check(org.pensionSchemeAdministratorIdentifier, pensionSchemeAdministratorIdentifierDefined)
+        check(org.eoriNumber, eoriDefined)
+        check(org.exciseNumber, exciseNumberDefined)
+        check(org.crn, crnDefined)
+        check(org.taxpayerType, taxpayerTypeDefined)
+        check(org.pillar2Id, pillar2IdDefined)
+        check(org.pillar2RegistrationDate, pillar2RegistrationDateDefined)
+        check(org.zReference, zReferenceDefined)
+        check(org.capitalGainsTaxOnUKPropertyReference, capitalGainsTaxOnUKPropertyReferenceDefined)
+        check(org.plasticPackagingTaxRegistrationNumber, plasticPackagingTaxRegistrationNumberDefined)
+        check(org.plasticPackagingTaxRegistrationDate, plasticPackagingTaxRegistrationDateDefined)
+        check(org.countryByCountryReportingId, countryByCountryReportingIdDefined)
+        check(org.countryByCountryReportingUniqueTaxpayerReference, countryByCountryReportingUniqueTaxpayerReferenceDefined)
+        check(org.trustsUniqueTaxpayerReference, trustsUniqueTaxpayerReferenceDefined)
+        check(org.trustsUniqueReferenceNumber, trustsUniqueReferenceNumberDefined)
+      }
   }
 
   "whenF" should {
@@ -141,7 +218,7 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
   }
 
   "when" should {
-    val allKeys = Services.all.map(_.key)
+    val allKeys: Seq[ServiceKey] = Services.all.map(_.key)
 
     "return None when no keys match" in {
       Generator.when(allKeys)(Seq.empty)("Oops") shouldBe None
@@ -162,45 +239,21 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
   }
 
   "generateTestIndividual" should {
-
-    implicit def individualChecker(individual: TestIndividual) = new Checker {
-      def shouldHave(
-          ninoDefined: Boolean = false,
-          vrnDefined: Boolean = false,
-          saUtrDefined: Boolean = false,
-          mtdItIdDefined: Boolean = false,
-          eoriDefined: Boolean = false,
-          capitalGainsTaxOnUKPropertyReferenceDefined: Boolean = false,
-          plasticPackagingTaxRegistrationNumberDefined: Boolean = false,
-          plasticPackagingTaxRegistrationDateDefined: Boolean = false
-        ) = {
-
-        check(individual.nino, ninoDefined)
-        check(individual.saUtr, saUtrDefined)
-        check(individual.mtdItId, mtdItIdDefined)
-        check(individual.eoriNumber, eoriDefined)
-        check(individual.vrn, vrnDefined)
-        check(individual.capitalGainsTaxOnUKPropertyReference, capitalGainsTaxOnUKPropertyReferenceDefined)
-        check(individual.plasticPackagingTaxRegistrationNumber, plasticPackagingTaxRegistrationNumberDefined)
-        check(individual.plasticPackagingTaxRegistrationDate, plasticPackagingTaxRegistrationDateDefined)
-      }
-    }
-
-    "generate a valid Capital Gains Tax on UK Property reference when the service is included" in new Setup {
+    "generate a valid Capital Gains Tax on UK Property reference when the service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(CAPITAL_GAINS_TAX_UK_PROPERTY), None, None))
 
-      individual shouldHave (capitalGainsTaxOnUKPropertyReferenceDefined = true)
+      individual.shouldHave(capitalGainsTaxOnUKPropertyReferenceDefined = true)
       individual.capitalGainsTaxOnUKPropertyReference.value should fullyMatch regex "^X[A-Z]CGTP[0-9]{9}$"
     }
 
-    "generate a valid Plastic Packaging Tax registration number when the service is included" in new Setup {
+    "generate a valid Plastic Packaging Tax registration number when the service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(PLASTIC_PACKAGING_TAX), None, None))
 
-      individual shouldHave (
+      individual.shouldHave(
         plasticPackagingTaxRegistrationNumberDefined = true,
         plasticPackagingTaxRegistrationDateDefined = true
       )
@@ -208,96 +261,96 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       LocalDate.parse(individual.plasticPackagingTaxRegistrationDate.value) should be < LocalDate.now.plusDays(1)
     }
 
-    "generate a NINO and MTD IT ID when MTD_INCOME_TAX service is included" in new Setup {
+    "generate a NINO and MTD IT ID when MTD_INCOME_TAX service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(MTD_INCOME_TAX), None, None))
-      individual shouldHave (mtdItIdDefined = true, ninoDefined = true)
+      individual.shouldHave(mtdItIdDefined = true, ninoDefined = true)
     }
 
-    "generate a NINO when NATIONAL_INSURANCE service is included" in new Setup {
+    "generate a NINO when NATIONAL_INSURANCE service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(NATIONAL_INSURANCE), None, None))
 
-      individual shouldHave (ninoDefined = true)
+      individual.shouldHave(ninoDefined = true)
     }
 
-    "use provided Nino when NATIONAL_INSURANCE or MTD_INCOME_TAX service is included" in new Setup {
+    "use provided Nino when NATIONAL_INSURANCE or MTD_INCOME_TAX service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val nino = ninoGenerator.sample.get
 
       val individual = await(underTest.generateTestIndividual(Seq(NATIONAL_INSURANCE, MTD_INCOME_TAX), None, Some(Nino(nino))))
 
-      individual shouldHave (mtdItIdDefined = true, ninoDefined = true)
+      individual.shouldHave(mtdItIdDefined = true, ninoDefined = true)
       individual.nino shouldBe Some(nino)
     }
 
-    "generate a SA UTR when SELF_ASSESSMENT service is included" in new Setup {
+    "generate a SA UTR when SELF_ASSESSMENT service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(SELF_ASSESSMENT), None, None))
 
-      individual shouldHave (saUtrDefined = true)
+      individual.shouldHave(saUtrDefined = true)
     }
 
-    "generate an EORI when CUSTOMS_SERVICES service is included" in new Setup {
+    "generate an EORI when CUSTOMS_SERVICES service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(CUSTOMS_SERVICES), None, None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when CUSTOMS_SERVICES service is included" in new Setup {
+    "use provided EORI when CUSTOMS_SERVICES service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val individual = await(underTest.generateTestIndividual(Seq(CUSTOMS_SERVICES), Some(eori), None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
       individual.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate an EORI when CTC service is included" in new Setup {
+    "generate an EORI when CTC service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(CTC), None, None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when CTC service is included" in new Setup {
+    "use provided EORI when CTC service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val individual = await(underTest.generateTestIndividual(Seq(CTC), Some(eori), None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
       individual.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate an EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new Setup {
+    "generate an EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual =
         await(underTest.generateTestIndividual(Seq(GOODS_VEHICLE_MOVEMENTS), None, None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new Setup {
+    "use provided EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val individual = await(underTest.generateTestIndividual(Seq(GOODS_VEHICLE_MOVEMENTS), Some(eori), None))
 
-      individual shouldHave (eoriDefined = true)
+      individual.shouldHave(eoriDefined = true)
       individual.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate individualDetails from the configuration file" in new Setup {
+    "generate individualDetails from the configuration file" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(NATIONAL_INSURANCE, SELF_ASSESSMENT, MTD_INCOME_TAX), None, None))
@@ -305,15 +358,15 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       individual.individualDetails shouldBe IndividualDetails("Adrian", "Adams", LocalDate.parse("1940-10-10"), Address("1 Abbey Road", "Aberdeen", "TS1 1PA"))
     }
 
-    "generate a VRN when MTD_VAT service is included" in new Setup {
+    "generate a VRN when MTD_VAT service is included" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(MTD_VAT), None, None))
 
-      individual shouldHave (vrnDefined = true)
+      individual.shouldHave(vrnDefined = true)
     }
 
-    "set the userFullName and emailAddress" in new Setup {
+    "set the userFullName and emailAddress" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(NATIONAL_INSURANCE, SELF_ASSESSMENT, MTD_INCOME_TAX), None, None))
@@ -323,95 +376,41 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       individual.emailAddress shouldBe s"${individual.individualDetails.firstName}.${individual.individualDetails.lastName}@example.com".toLowerCase
     }
 
-    "regenerate SA UTR if it is a duplicate" in new Setup {
+    "regenerate SA UTR if it is a duplicate" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(false), Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(SELF_ASSESSMENT), None, None))
 
-      individual shouldHave (saUtrDefined = true)
+      individual.shouldHave(saUtrDefined = true)
       verify(repository, times(2)).identifierIsUnique(*)(*)
     }
 
-    "regenerate NINO if it is a duplicate" in new Setup {
+    "regenerate NINO if it is a duplicate" in new IndividualSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(false), Future(true))
 
       val individual = await(underTest.generateTestIndividual(Seq(NATIONAL_INSURANCE), None, None))
 
-      individual shouldHave (ninoDefined = true)
+      individual.shouldHave(ninoDefined = true)
       verify(repository, times(2)).identifierIsUnique(*)(*)
     }
   }
 
   "generateTestOrganisation" should {
-
-    implicit def organisationChecker(org: TestOrganisation) = new Checker {
-      def shouldHave(
-          vrnDefined: Boolean = false,
-          ninoDefined: Boolean = false,
-          mtdItIdDefined: Boolean = false,
-          empRefDefined: Boolean = false,
-          ctUtrDefined: Boolean = false,
-          saUtrDefined: Boolean = false,
-          lisaManRefNumDefined: Boolean = false,
-          secureElectronicTransferReferenceNumberDefined: Boolean = false,
-          pensionSchemeAdministratorIdentifierDefined: Boolean = false,
-          eoriDefined: Boolean = false,
-          exciseNumberDefined: Boolean = false,
-          crnDefined: Boolean = false,
-          taxpayerTypeDefined: Boolean = false,
-          pillar2IdDefined: Boolean = false,
-          pillar2RegistrationDateDefined: Boolean = false,
-          zReferenceDefined: Boolean = false,
-          capitalGainsTaxOnUKPropertyReferenceDefined: Boolean = false,
-          plasticPackagingTaxRegistrationNumberDefined: Boolean = false,
-          plasticPackagingTaxRegistrationDateDefined: Boolean = false,
-          countryByCountryReportingIdDefined: Boolean = false,
-          countryByCountryReportingUniqueTaxpayerReferenceDefined: Boolean = false,
-          trustsUniqueTaxpayerReferenceDefined: Boolean = false,
-          trustsUniqueReferenceNumberDefined: Boolean = false
-        ) = {
-
-        check(org.vrn, vrnDefined)
-        check(org.nino, ninoDefined)
-        check(org.mtdItId, mtdItIdDefined)
-        check(org.empRef, empRefDefined)
-        check(org.ctUtr, ctUtrDefined)
-        check(org.saUtr, saUtrDefined)
-        check(org.lisaManRefNum, lisaManRefNumDefined)
-        check(org.secureElectronicTransferReferenceNumber, secureElectronicTransferReferenceNumberDefined)
-        check(org.pensionSchemeAdministratorIdentifier, pensionSchemeAdministratorIdentifierDefined)
-        check(org.eoriNumber, eoriDefined)
-        check(org.exciseNumber, exciseNumberDefined)
-        check(org.crn, crnDefined)
-        check(org.taxpayerType, taxpayerTypeDefined)
-        check(org.pillar2Id, pillar2IdDefined)
-        check(org.pillar2RegistrationDate, pillar2RegistrationDateDefined)
-        check(org.zReference, zReferenceDefined)
-        check(org.capitalGainsTaxOnUKPropertyReference, capitalGainsTaxOnUKPropertyReferenceDefined)
-        check(org.plasticPackagingTaxRegistrationNumber, plasticPackagingTaxRegistrationNumberDefined)
-        check(org.plasticPackagingTaxRegistrationDate, plasticPackagingTaxRegistrationDateDefined)
-        check(org.countryByCountryReportingId, countryByCountryReportingIdDefined)
-        check(org.countryByCountryReportingUniqueTaxpayerReference, countryByCountryReportingUniqueTaxpayerReferenceDefined)
-        check(org.trustsUniqueTaxpayerReference, trustsUniqueTaxpayerReferenceDefined)
-        check(org.trustsUniqueReferenceNumber, trustsUniqueReferenceNumberDefined)
-      }
-    }
-
-    "generate a valid Capital Gains Tax on UK Property reference when the service is included" in new Setup {
+    "generate a valid Capital Gains Tax on UK Property reference when the service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(CAPITAL_GAINS_TAX_UK_PROPERTY), None, None, None, None, None, None))
 
-      org shouldHave (capitalGainsTaxOnUKPropertyReferenceDefined = true)
+      org.shouldHave(capitalGainsTaxOnUKPropertyReferenceDefined = true)
       org.capitalGainsTaxOnUKPropertyReference.value should fullyMatch regex "^X[A-Z]CGTP[0-9]{9}$"
     }
 
-    "generate a valid Plastic Packaging Tax registration number when the service is included" in new Setup {
+    "generate a valid Plastic Packaging Tax registration number when the service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(PLASTIC_PACKAGING_TAX), None, None, None, None, None, None))
 
-      org shouldHave (
+      org.shouldHave(
         plasticPackagingTaxRegistrationNumberDefined = true,
         plasticPackagingTaxRegistrationDateDefined = true
       )
@@ -419,12 +418,12 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       LocalDate.parse(org.plasticPackagingTaxRegistrationDate.value) should be < LocalDate.now.plusDays(1)
     }
 
-    "generate valid Country-by-Country Reporting identifiers when the service is included" in new Setup {
+    "generate valid Country-by-Country Reporting identifiers when the service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(COUNTRY_BY_COUNTRY_REPORTING), None, None, None, None, None, None))
 
-      org shouldHave (
+      org.shouldHave(
         countryByCountryReportingIdDefined = true,
         countryByCountryReportingUniqueTaxpayerReferenceDefined = true
       )
@@ -434,12 +433,12 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       utrValidator.isValid(utr) shouldBe true
     }
 
-    "generate both valid Trusts identifiers when the combined service is included" in new Setup {
+    "generate both valid Trusts identifiers when the combined service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(TRUSTS), None, None, None, None, None, None))
 
-      org shouldHave (
+      org.shouldHave(
         trustsUniqueTaxpayerReferenceDefined = true,
         trustsUniqueReferenceNumberDefined = true
       )
@@ -449,260 +448,260 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       org.trustsUniqueReferenceNumber.value should fullyMatch regex "^[A-Z]{2}TRUST[0-9]{8}$"
     }
 
-    "generate a NINO and MTD IT ID when MTD_INCOME_TAX service is included" in new Setup {
+    "generate a NINO and MTD IT ID when MTD_INCOME_TAX service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(MTD_INCOME_TAX), None, None, None, None, None, None))
 
-      org shouldHave (mtdItIdDefined = true, ninoDefined = true)
+      org.shouldHave(mtdItIdDefined = true, ninoDefined = true)
     }
 
-    "generate a NINO when NATIONAL_INSURANCE service is included" in new Setup {
+    "generate a NINO when NATIONAL_INSURANCE service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(NATIONAL_INSURANCE), None, None, None, None, None, None))
 
-      org shouldHave (ninoDefined = true)
+      org.shouldHave(ninoDefined = true)
     }
 
-    "use provided Nino when NATIONAL_INSURANCE or MTD_INCOME_TAX service is included" in new Setup {
+    "use provided Nino when NATIONAL_INSURANCE or MTD_INCOME_TAX service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val nino = ninoGenerator.sample.get
 
       val individual = await(underTest.generateTestOrganisation(Seq(NATIONAL_INSURANCE, MTD_INCOME_TAX), None, None, Some(Nino(nino)), None, None, None))
 
-      individual shouldHave (mtdItIdDefined = true, ninoDefined = true)
+      individual.shouldHave(mtdItIdDefined = true, ninoDefined = true)
       individual.nino shouldBe Some(nino)
     }
 
-    "generate a EMPREF when PAYE_FOR_EMPLOYERS service is included" in new Setup {
+    "generate a EMPREF when PAYE_FOR_EMPLOYERS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(PAYE_FOR_EMPLOYERS), None, None, None, None, None, None))
 
-      org shouldHave (empRefDefined = true)
+      org.shouldHave(empRefDefined = true)
     }
 
-    "generate a CT UTR and CRN when CORPORATION_TAX service is included" in new Setup {
+    "generate a CT UTR and CRN when CORPORATION_TAX service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(CORPORATION_TAX), None, None, None, None, None, None))
 
-      org shouldHave (ctUtrDefined = true, crnDefined = true)
+      org.shouldHave(ctUtrDefined = true, crnDefined = true)
     }
 
-    "generate a SA UTR when SELF_ASSESSMENT service is included and taxpayerType defaults" in new Setup {
+    "generate a SA UTR when SELF_ASSESSMENT service is included and taxpayerType defaults" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SELF_ASSESSMENT), None, None, None, None, None, None))
 
-      org shouldHave (saUtrDefined = true, taxpayerTypeDefined = true)
+      org.shouldHave(saUtrDefined = true, taxpayerTypeDefined = true)
     }
 
-    "generate a SA UTR and Individual Taxpayer when SELF_ASSESSMENT and taxpayerType is provided" in new Setup {
+    "generate a SA UTR and Individual Taxpayer when SELF_ASSESSMENT and taxpayerType is provided" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SELF_ASSESSMENT), None, None, None, Some(TaxpayerType("Individual")), None, None))
 
-      org shouldHave (saUtrDefined = true, taxpayerTypeDefined = true)
+      org.shouldHave(saUtrDefined = true, taxpayerTypeDefined = true)
     }
 
-    "generate a SA UTR and Partnership Taxpayer when SELF_ASSESSMENT and taxpayerType is provided" in new Setup {
+    "generate a SA UTR and Partnership Taxpayer when SELF_ASSESSMENT and taxpayerType is provided" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SELF_ASSESSMENT), None, None, None, Some(TaxpayerType("Partnership")), None, None))
 
-      org shouldHave (saUtrDefined = true, taxpayerTypeDefined = true)
+      org.shouldHave(saUtrDefined = true, taxpayerTypeDefined = true)
     }
 
-    "generate a VRN when SUBMIT_VAT_RETURNS service is included" in new Setup {
+    "generate a VRN when SUBMIT_VAT_RETURNS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SUBMIT_VAT_RETURNS), None, None, None, None, None, None))
 
-      org shouldHave (vrnDefined = true)
+      org.shouldHave(vrnDefined = true)
     }
 
-    "generate a VRN when MTD_VAT service is included" in new Setup {
+    "generate a VRN when MTD_VAT service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(MTD_VAT), None, None, None, None, None, None))
 
-      org shouldHave (vrnDefined = true)
+      org.shouldHave(vrnDefined = true)
     }
 
-    "generate a lisaManagerReferenceNumber when LISA service is included" in new Setup {
+    "generate a lisaManagerReferenceNumber when LISA service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(LISA), None, None, None, None, None, None))
 
-      org shouldHave (lisaManRefNumDefined = true)
+      org.shouldHave(lisaManRefNumDefined = true)
     }
 
-    "generate a secureElectronicTransferReferenceNumber when SECURE_ELECTRONIC_TRANSFER service is included" in new Setup {
+    "generate a secureElectronicTransferReferenceNumber when SECURE_ELECTRONIC_TRANSFER service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SECURE_ELECTRONIC_TRANSFER), None, None, None, None, None, None))
 
-      org shouldHave (secureElectronicTransferReferenceNumberDefined = true)
+      org.shouldHave(secureElectronicTransferReferenceNumberDefined = true)
     }
 
-    "generate a pensionSchemeAdministratorIdentifier when RELIEF_AT_SOURCE service is included" in new Setup {
+    "generate a pensionSchemeAdministratorIdentifier when RELIEF_AT_SOURCE service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(RELIEF_AT_SOURCE), None, None, None, None, None, None))
 
-      org shouldHave (pensionSchemeAdministratorIdentifierDefined = true)
+      org.shouldHave(pensionSchemeAdministratorIdentifierDefined = true)
     }
 
-    "generate an EORI when CUSTOMS_SERVICES service is included" in new Setup {
+    "generate an EORI when CUSTOMS_SERVICES service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(CUSTOMS_SERVICES), None, None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when CUSTOMS_SERVICES service is included" in new Setup {
+    "use provided EORI when CUSTOMS_SERVICES service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(CUSTOMS_SERVICES), Some(eori), None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
       org.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate an EORI when CTC service is included" in new Setup {
+    "generate an EORI when CTC service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(CTC), None, None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when legacy CTC service is included" in new Setup {
+    "use provided EORI when legacy CTC service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(CTC_LEGACY), Some(eori), None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
       org.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate an EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new Setup {
+    "generate an EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(GOODS_VEHICLE_MOVEMENTS), None, None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new Setup {
+    "use provided EORI when GOODS_VEHICLE_MOVEMENTS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(GOODS_VEHICLE_MOVEMENTS), Some(eori), None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
       org.eoriNumber shouldBe Some(eori.value)
     }
 
-    "generate an EORI when SAFETY_AND_SECURITY service is included" in new Setup {
+    "generate an EORI when SAFETY_AND_SECURITY service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(SAFETY_AND_SECURITY), None, None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
     }
 
-    "use provided EORI when SAFETY_AND_SECURITY service is included" in new Setup {
+    "use provided EORI when SAFETY_AND_SECURITY service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eori = eoriGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(SAFETY_AND_SECURITY), Some(eori), None, None, None, None, None))
 
-      org shouldHave (eoriDefined = true)
+      org.shouldHave(eoriDefined = true)
       org.eoriNumber shouldBe Some(eori.value)
     }
 
-    "do not generate EORI when none of CUSTOMS_SERVICE, GOODS_VEHICLE_MOVEMENTS, CTC, SAFETY_AND_SECURITY, EMCS service is included" in new Setup {
+    "do not generate EORI when none of CUSTOMS_SERVICE, GOODS_VEHICLE_MOVEMENTS, CTC, SAFETY_AND_SECURITY, EMCS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val eoriToIgnore = eoriGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq.empty, Some(eoriToIgnore), None, None, None, None, None))
 
-      org shouldHave (eoriDefined = false)
+      org.shouldHave(eoriDefined = false)
     }
 
-    "generate an Excise Number when EMCS service is included" in new Setup {
+    "generate an Excise Number when EMCS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(EMCS), None, None, None, None, None, None))
 
-      org shouldHave (exciseNumberDefined = true)
+      org.shouldHave(exciseNumberDefined = true)
     }
 
-    "use provided Excise Number when EMCS service is included" in new Setup {
+    "use provided Excise Number when EMCS service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val exciseNumber = exciseNumberGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(EMCS), None, Some(exciseNumber), None, None, None, None))
 
-      org shouldHave (exciseNumberDefined = true)
+      org.shouldHave(exciseNumberDefined = true)
       org.exciseNumber shouldBe Some(exciseNumber.value)
     }
 
-    "generate an Pillar 2 Id when Pillar 2 Service is included" in new Setup {
+    "generate an Pillar 2 Id when Pillar 2 Service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val org = await(underTest.generateTestOrganisation(Seq(PILLAR_2), None, None, None, None, None, None))
 
-      org shouldHave (pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
+      org.shouldHave(pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
       LocalDate.parse(org.pillar2RegistrationDate.value) should be < LocalDate.now.plusDays(1)
     }
 
-    "use provided Pillar 2 Id when Pillar 2 Service is included" in new Setup {
+    "use provided Pillar 2 Id when Pillar 2 Service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val pillar2Id: Pillar2Id = pillar2IdGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(PILLAR_2), None, None, None, None, Some(pillar2Id), None))
 
-      org shouldHave (pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
+      org.shouldHave(pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
       org.pillar2Id shouldBe Some(pillar2Id.value)
     }
 
-    "use provided ISA Manager Reference when DISA Service is included" in new Setup {
+    "use provided ISA Manager Reference when DISA Service is included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val zReference: ZReference = zReferenceGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq(DISA), None, None, None, None, None, Some(zReference)))
 
-      org shouldHave (zReferenceDefined = true)
+      org.shouldHave(zReferenceDefined = true)
       org.zReference shouldBe Some(zReference.value)
     }
 
-    "do not generate Excise Number when EMCS service is not included" in new Setup {
+    "do not generate Excise Number when EMCS service is not included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val exciseNumberToIgnore = exciseNumberGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq.empty, None, Some(exciseNumberToIgnore), None, None, None, None))
 
-      org shouldHave (exciseNumberDefined = false)
+      org.shouldHave(exciseNumberDefined = false)
     }
 
-    "do not generate Pillar 2 ID when Pillar 2 service is not included" in new Setup {
+    "do not generate Pillar 2 ID when Pillar 2 service is not included" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
       val pillar2IdToIgnore = pillar2IdGenerator.sample.get
 
       val org = await(underTest.generateTestOrganisation(Seq.empty, None, None, None, None, Some(pillar2IdToIgnore), None))
 
-      org shouldHave (pillar2IdDefined = false, pillar2RegistrationDateDefined = false)
+      org.shouldHave(pillar2IdDefined = false, pillar2RegistrationDateDefined = false)
     }
 
-    "set the userFullName and emailAddress" in new Setup {
+    "set the userFullName and emailAddress" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(true))
 
       val organisation = await(underTest.generateTestOrganisation(Seq(MTD_INCOME_TAX), None, None, None, None, None, None))
@@ -714,30 +713,30 @@ class GeneratorSpec extends AsyncHmrcSpec with ScalaCheckPropertyChecks {
       organisation.emailAddress shouldBe s"${nameParts(0)}.${nameParts(1)}@example.com".toLowerCase
     }
 
-    "regenerate VRN if it is a duplicate" in new Setup {
+    "regenerate VRN if it is a duplicate" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(false), Future(true))
 
       val organisation = await(underTest.generateTestOrganisation(Seq(SUBMIT_VAT_RETURNS), None, None, None, None, None, None))
 
-      organisation shouldHave (vrnDefined = true)
+      organisation.shouldHave(vrnDefined = true)
       verify(repository, times(2)).identifierIsUnique(*)(*)
     }
 
-    "regenerate Pillar 2 ID if it is a duplicate" in new Setup {
+    "regenerate Pillar 2 ID if it is a duplicate" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(false), Future(true))
 
       val organisation = await(underTest.generateTestOrganisation(Seq(PILLAR_2), None, None, None, None, None, None))
 
-      organisation shouldHave (pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
+      organisation.shouldHave(pillar2IdDefined = true, pillar2RegistrationDateDefined = true)
       verify(repository, times(2)).identifierIsUnique(*)(*)
     }
 
-    "regenerate Employer Reference if it is a duplicate" in new Setup {
+    "regenerate Employer Reference if it is a duplicate" in new OrganisationSetup {
       when(repository.identifierIsUnique(*)(*)).thenReturn(Future(false), Future(true))
 
       val organisation = await(underTest.generateTestOrganisation(Seq(PAYE_FOR_EMPLOYERS), None, None, None, None, None, None))
 
-      organisation shouldHave (empRefDefined = true)
+      organisation.shouldHave(empRefDefined = true)
       verify(repository, times(2)).identifierIsUnique(*)(*)
     }
   }

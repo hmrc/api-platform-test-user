@@ -23,9 +23,9 @@ import uk.gov.hmrc.domain.{CtUtr, EmpRef, Nino, SaUtr, Vrn}
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.testuser.connectors.MtdSaApiStubConnector
+import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models.UserType.{INDIVIDUAL, ORGANISATION}
-import uk.gov.hmrc.testuser.models.*
 import uk.gov.hmrc.testuser.repository.TestUserRepository
 
 trait CreateTestUserError
@@ -35,13 +35,12 @@ object zReferenceAlreadyUsed extends CreateTestUserError
 
 @Singleton
 class TestUserService @Inject() (
-  val passwordService: PasswordService,
-  val mtdSaApiStubConnector: MtdSaApiStubConnector,
-  val testUserRepository: TestUserRepository,
-  val generator: Generator
-)(
-  using ExecutionContext
-) {
+    val passwordService: PasswordService,
+    val mtdSaApiStubConnector: MtdSaApiStubConnector,
+    val testUserRepository: TestUserRepository,
+    val generator: Generator
+  )(using ExecutionContext
+  ) {
 
   private val InternalServerErrorPillar2Id = "XEPLR5000000000"
 
@@ -90,11 +89,12 @@ class TestUserService @Inject() (
   }
 
   def createTestIndividual(
-      serviceNames: Seq[ServiceKey],
-      eoriNumber: Option[EoriNumber] = None,
-      nino: Option[Nino] = None
-    )(implicit hc: HeaderCarrier
-    ): Future[Either[CreateTestUserError, TestIndividual]] = validateNinoRequest(nino) {
+    serviceNames: Seq[ServiceKey],
+    eoriNumber: Option[EoriNumber] = None,
+    nino: Option[Nino] = None
+  )(
+    implicit hc: HeaderCarrier
+  ): Future[Either[CreateTestUserError, TestIndividual]] = validateNinoRequest(nino) {
     generator.generateTestIndividual(serviceNames, eoriNumber, nino).flatMap { individual =>
       val hashedPassword = passwordService.hash(individual.password)
 
@@ -109,15 +109,16 @@ class TestUserService @Inject() (
   }
 
   def createTestOrganisation(
-      serviceNames: Seq[ServiceKey],
-      eoriNumber: Option[EoriNumber],
-      exciseNumber: Option[ExciseNumber],
-      nino: Option[Nino],
-      taxpayerType: Option[TaxpayerType],
-      pillar2Id: Option[Pillar2Id],
-      zReference: Option[ZReference]
-    )(implicit hc: HeaderCarrier
-    ): Future[Either[CreateTestUserError, TestOrganisation]] = {
+    serviceNames: Seq[ServiceKey],
+    eoriNumber: Option[EoriNumber],
+    exciseNumber: Option[ExciseNumber],
+    nino: Option[Nino],
+    taxpayerType: Option[TaxpayerType],
+    pillar2Id: Option[Pillar2Id],
+    zReference: Option[ZReference]
+  )(
+    implicit hc: HeaderCarrier
+  ): Future[Either[CreateTestUserError, TestOrganisation]] = {
 
     def createOrg = generator.generateTestOrganisation(serviceNames, eoriNumber, exciseNumber, nino, taxpayerType, pillar2Id, zReference).flatMap { organisation =>
       val hashedPassword = passwordService.hash(organisation.password)

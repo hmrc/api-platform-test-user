@@ -23,17 +23,17 @@ import scala.concurrent.Future.{failed, successful}
 import play.api.http.Status.{CREATED, INTERNAL_SERVER_ERROR, NOT_FOUND, OK}
 import play.api.libs.json.Json.toJson
 import play.api.libs.json.{JsValue, Json}
-import play.api.test.Helpers._
-import play.api.test._
-import uk.gov.hmrc.domain._
+import play.api.test.*
+import play.api.test.Helpers.*
+import uk.gov.hmrc.domain.*
 import uk.gov.hmrc.http.HeaderCarrier
 
 import uk.gov.hmrc.testuser.common.LogSuppressing
 import uk.gov.hmrc.testuser.common.utils.AsyncHmrcSpec
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models.ServiceKey._
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 import uk.gov.hmrc.testuser.models.UserType.{INDIVIDUAL, ORGANISATION}
-import uk.gov.hmrc.testuser.models.{ErrorCode, ErrorResponse, _}
+import uk.gov.hmrc.testuser.models.{ErrorCode, ErrorResponse, *}
 import uk.gov.hmrc.testuser.services.{NinoAlreadyUsed, TestUserService}
 
 class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
@@ -219,7 +219,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
   "createIndividual" should {
     "return 201 (Created) with the created individual" in new Setup {
       when(
-        underTest.testUserService.createTestIndividual(eqTo(createIndividualServices), eqTo(None), eqTo(None))(*)
+        underTest.testUserService.createTestIndividual(eqTo(createIndividualServices), eqTo(None), eqTo(None))(using *)
       ).thenReturn(successful(Right(testIndividual)))
 
       val result = underTest.createIndividual()(createIndividualRequest)
@@ -253,7 +253,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
           eqTo(createIndividualServices),
           eqTo(Some(eoriNumber)),
           eqTo(None)
-        )(*)
+        )(using *)
       ).thenReturn(successful(Right(testIndividual)))
 
       val result = underTest.createIndividual()(createIndividualWithProvidedEoriRequest)
@@ -267,7 +267,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
           eqTo(createIndividualServices),
           eqTo(None),
           eqTo(Some(nino))
-        )(*)
+        )(using *)
       ).thenReturn(successful(Right(testIndividual)))
 
       val result = underTest.createIndividual()(createIndividualWithProvidedNinoRequest)
@@ -281,7 +281,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
           eqTo(createIndividualServices),
           eqTo(None),
           eqTo(Some(nino))
-        )(*)
+        )(using *)
       ).thenReturn(successful(Left(NinoAlreadyUsed)))
 
       val result = underTest.createIndividual()(createIndividualWithProvidedNinoRequest)
@@ -292,7 +292,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
 
     "fail with 500 (Internal Server Error) when the creation of the individual failed" in new Setup {
       when(
-        underTest.testUserService.createTestIndividual(*, *, *)(*)
+        underTest.testUserService.createTestIndividual(*, *, *)(using *)
       ).thenReturn(failed(new RuntimeException("expected test error")))
 
       val result = underTest.createIndividual()(createIndividualRequest)
@@ -308,7 +308,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
 
     "return 201 (Created) with the created organisation" in new Setup {
 
-      when(underTest.testUserService.createTestOrganisation(eqTo(createOrganisationServices), eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None))(*))
+      when(underTest.testUserService.createTestOrganisation(eqTo(createOrganisationServices), eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None))(using *))
         .thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationRequest)
@@ -355,7 +355,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(None),
         eqTo(None),
         eqTo(None)
-      )(*)).thenReturn(successful(Right(testOrganisation)))
+      )(using *)).thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationWithProvidedEoriRequest)
 
@@ -372,7 +372,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(None),
         eqTo(None),
         eqTo(None)
-      )(*)).thenReturn(successful(Right(testOrganisation)))
+      )(using *)).thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationWithProvidedExciseNumberRequest)
 
@@ -389,7 +389,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(None),
         eqTo(None),
         eqTo(None)
-      )(*)).thenReturn(successful(Right(testOrganisation)))
+      )(using *)).thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationWithProvidedNinoRequest)
 
@@ -406,7 +406,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(Some(taxpayerType)),
         eqTo(None),
         eqTo(None)
-      )(*)).thenReturn(successful(Right(testOrganisationTaxpayerType)))
+      )(using *)).thenReturn(successful(Right(testOrganisationTaxpayerType)))
 
       val result = underTest.createOrganisation()(createOrganisationWithProvidedEoriRequestTaxpayerType)
 
@@ -423,7 +423,7 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(None),
         eqTo(Some(pillar2Id)),
         eqTo(None)
-      )(*)).thenReturn(successful(Right(testOrganisation)))
+      )(using *)).thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationWithProvidedPillar2Id)
 
@@ -440,14 +440,14 @@ class TestUserControllerSpec extends AsyncHmrcSpec with LogSuppressing {
         eqTo(None),
         eqTo(None),
         eqTo(Some(zReference))
-      )(*)).thenReturn(successful(Right(testOrganisation)))
+      )(using *)).thenReturn(successful(Right(testOrganisation)))
 
       val result = underTest.createOrganisation()(createOrganisationWithZReference)
       status(result) shouldBe CREATED
     }
 
     "fail with 500 (Internal Server Error) when the creation of the organisation failed" in new Setup {
-      when(underTest.testUserService.createTestOrganisation(*, *, eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None))(*))
+      when(underTest.testUserService.createTestOrganisation(*, *, eqTo(None), eqTo(None), eqTo(None), eqTo(None), eqTo(None))(using *))
         .thenReturn(failed(new RuntimeException("expected test error")))
 
       val result = underTest.createOrganisation()(createOrganisationRequest)

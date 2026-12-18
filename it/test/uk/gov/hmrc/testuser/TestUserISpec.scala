@@ -16,20 +16,20 @@
 
 package uk.gov.hmrc.testuser
 
-import scala.concurrent.Await._
+import scala.concurrent.Await.*
 
-import org.mindrot.jbcrypt.{BCrypt => BCryptUtils}
+import org.mindrot.jbcrypt.BCrypt as BCryptUtils
 import sttp.client3.{UriContext, basicRequest}
 import sttp.model.StatusCode
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 import uk.gov.hmrc.testuser.helpers.BaseFeatureSpec
-import uk.gov.hmrc.testuser.models.ServiceKey._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.ServiceKey.*
 
 class TestUserISpec extends BaseFeatureSpec {
-  import TestCreatedResponseReads._
+  import TestCreatedResponseReads.*
 
   Feature("Create a test user") {
 

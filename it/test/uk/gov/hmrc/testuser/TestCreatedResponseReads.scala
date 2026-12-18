@@ -18,11 +18,11 @@ package uk.gov.hmrc.testuser
 
 import java.time.LocalDate
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
-import uk.gov.hmrc.testuser.models.JsonFormatters._
-import uk.gov.hmrc.testuser.models._
+import uk.gov.hmrc.testuser.models.*
+import uk.gov.hmrc.testuser.models.JsonFormatters.*
 
 object TestCreatedResponseReads {
 
@@ -34,7 +34,7 @@ object TestCreatedResponseReads {
       (JsPath \ "individualDetails").read[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").readNullable[LocalDate] and
       (JsPath).read[Map[String, JsValue]].map(_.collect { case (key, JsString(value)) => (key -> value) })
-  )(TestIndividualCreatedResponse.apply _)
+  )(TestIndividualCreatedResponse.apply)
 
   implicit val readOrganisation: Reads[TestOrganisationCreatedResponse] = (
     (JsPath \ "userId").read[String] and
@@ -45,7 +45,7 @@ object TestCreatedResponseReads {
       (JsPath \ "individualDetails").readNullable[IndividualDetails] and
       (JsPath \ "vatRegistrationDate").readNullable[LocalDate] and
       (JsPath).read[Map[String, JsValue]].map(_.collect { case (key, JsString(value)) => (key -> value) })
-  )(TestOrganisationCreatedResponse.apply _)
+  )(TestOrganisationCreatedResponse.apply)
 
   implicit val readAgent: Reads[TestAgentCreatedResponse] = (
     (JsPath \ "userId").read[String] and
@@ -53,5 +53,5 @@ object TestCreatedResponseReads {
       (JsPath \ "userFullName").read[String] and
       (JsPath \ "emailAddress").read[String] and
       (JsPath).read[Map[String, JsValue]].map(_.collect { case (key, JsString(value)) => (key -> value) })
-  )(TestAgentCreatedResponse.apply _)
+  )(TestAgentCreatedResponse.apply)
 }
